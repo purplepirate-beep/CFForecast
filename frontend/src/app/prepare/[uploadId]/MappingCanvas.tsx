@@ -15,14 +15,14 @@ interface Position {
 
 export default function MappingCanvas({ mappings, onMappingChange }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const leftRefs = useRef<Map<number, HTMLDivElement>>(new Map());
+  const leftRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const rightRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const [positions, setPositions] = useState<{
-    left: Map<number, Position>;
+    left: Map<string, Position>;
     right: Map<string, Position>;
   }>({ left: new Map(), right: new Map() });
   const [activeTab, setActiveTab] = useState<"BS" | "PnL">("PnL");
-  const [draggingAccount, setDraggingAccount] = useState<number | null>(null);
+  const [draggingAccount, setDraggingAccount] = useState<string | null>(null);
   const [dropTarget, setDropTarget] = useState<string | null>(null);
 
   const filtered = mappings.accounts.filter((a) => a.report === activeTab);
@@ -32,7 +32,7 @@ export default function MappingCanvas({ mappings, onMappingChange }: Props) {
     if (!containerRef.current) return;
     const containerRect = containerRef.current.getBoundingClientRect();
 
-    const left = new Map<number, Position>();
+    const left = new Map<string, Position>();
     leftRefs.current.forEach((el, key) => {
       const rect = el.getBoundingClientRect();
       left.set(key, {
@@ -67,7 +67,7 @@ export default function MappingCanvas({ mappings, onMappingChange }: Props) {
     };
   }, [computePositions]);
 
-  function handleDragStart(accountKey: number) {
+  function handleDragStart(accountKey: string) {
     setDraggingAccount(accountKey);
   }
 

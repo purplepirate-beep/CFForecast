@@ -25,7 +25,7 @@ class QuarterInfo(BaseModel):
 
 
 class AccountMapping(BaseModel):
-    account_key: int
+    account_key: str
     sub_account: str
     report: str
     line_item: str
@@ -35,7 +35,7 @@ class AccountMapping(BaseModel):
 
 
 class MappingUpdate(BaseModel):
-    account_key: int
+    account_key: str
     report: str
     line_item: str
     class_name: str | None = None

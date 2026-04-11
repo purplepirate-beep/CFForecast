@@ -4,7 +4,7 @@ from .base import ForecastStrategy
 class StraightLineStrategy(ForecastStrategy):
     METHOD_ID = "straight_line"
     METHOD_NAME = "Straight-Line (Historical Growth)"
-    REPORT_TYPES = ["PnL"]
+    REPORT_TYPES = ["PnL", "BS"]
 
     def forecast(
         self,

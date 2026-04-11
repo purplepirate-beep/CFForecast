@@ -39,8 +39,8 @@ CREATE TABLE IF NOT EXISTS gl_entries (
     upload_id INTEGER NOT NULL REFERENCES uploads(id),
     entry_no TEXT,
     date TEXT NOT NULL,
-    territory_key INTEGER,
-    account_key INTEGER NOT NULL,
+    territory_key TEXT,
+    account_key TEXT NOT NULL,
     details TEXT,
     amount REAL NOT NULL
 );
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS gl_entries (
 CREATE TABLE IF NOT EXISTS chart_of_accounts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     upload_id INTEGER NOT NULL REFERENCES uploads(id),
-    account_key INTEGER NOT NULL,
+    account_key TEXT NOT NULL,
     report TEXT NOT NULL,
     class TEXT,
     sub_class TEXT,
@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS chart_of_accounts (
 CREATE TABLE IF NOT EXISTS account_mappings (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     upload_id INTEGER NOT NULL REFERENCES uploads(id),
-    account_key INTEGER NOT NULL,
+    account_key TEXT NOT NULL,
     report TEXT NOT NULL,
     line_item TEXT NOT NULL,
     class TEXT,
